@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Parser & Skill Matcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <span class="topbar__mark">RX</span>
+    <div>
+      <h1 class="topbar__title">Resume Matcher</h1>
+      <p class="topbar__eyebrow">Screening console for recruiters</p>
+    </div>
+  </div>
+  <button class="topbar__history-btn" id="toggleHistoryBtn" type="button">History</button>
+</header>
+
+<main class="layout">
+
+  <!-- INPUT COLUMN -->
+  <section class="panel panel--input">
+
+    <div class="card">
+      <div class="card__label">01 · Resume</div>
+      <div class="dropzone" id="dropzone" tabindex="0">
+        <div class="dropzone__scanline"></div>
+        <svg class="dropzone__icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 4H30L38 12V44H10V4H14Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M30 4V12H38" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M17 26L23 20L29 26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 20V34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <p class="dropzone__title">Drop resume here</p>
+        <p class="dropzone__hint">or click to browse &middot; PDF or DOCX</p>
+        <input type="file" id="fileInput" accept=".pdf,.docx" hidden>
+      </div>
+      <div class="upload-progress" id="uploadProgress" hidden>
+        <div class="upload-progress__bar" id="uploadProgressBar"></div>
+      </div>
+      <div class="file-chip" id="fileChip" hidden>
+        <span class="file-chip__name" id="fileChipName"></span>
+        <button class="file-chip__remove" id="fileChipRemove" type="button" aria-label="Remove file">&times;</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__label">02 · Job Description</div>
+      <textarea id="jdTextarea" class="jd-textarea" placeholder="Paste the job description here...
+
+Example:
+Looking for Python Developer.
+Required Skills: Python, Django, REST API, SQL, Git, Docker, AWS"></textarea>
+    </div>
+
+    <button class="btn-primary" id="matchBtn" type="button">
+      <span id="matchBtnLabel">Match Resume</span>
+      <span class="spinner" id="matchSpinner" hidden></span>
+    </button>
+    <p class="error-text" id="errorText" hidden></p>
+  </section>
+
+  <!-- RESULTS COLUMN -->
+  <section class="panel panel--results" id="resultsPanel">
+
+    <div class="empty-state" id="emptyState">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/>
+        <path d="M22 34L29 41L43 25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p>Upload a resume and paste a job description to see the match report.</p>
+    </div>
+
+    <div class="results" id="resultsContent" hidden>
+
+      <div class="score-hero">
+        <div class="score-ring" id="scoreRing">
+          <svg viewBox="0 0 160 160">
+            <circle class="score-ring__track" cx="80" cy="80" r="70"></circle>
+            <circle class="score-ring__fill" id="scoreRingFill" cx="80" cy="80" r="70"></circle>
+          </svg>
+          <div class="score-ring__label">
+            <span class="score-ring__value" id="overallScoreValue">0</span>
+            <span class="score-ring__percent">%</span>
+          </div>
+        </div>
+        <div class="score-hero__meta">
+          <p class="score-hero__title" id="candidateName">Candidate</p>
+          <p class="score-hero__subtitle">Overall Match</p>
+          <div class="breakdown-bars" id="breakdownBars"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__label">Matched Skills</div>
+        <div class="badges badges--matched" id="matchedSkills"></div>
+      </div>
+
+      <div class="card">
+        <div class="card__label">Missing Skills</div>
+        <div class="badges badges--missing" id="missingSkills"></div>
+      </div>
+
+      <div class="card">
+        <div class="card__label">Extra Skills</div>
+        <div class="badges badges--extra" id="extraSkills"></div>
+      </div>
+
+      <div class="card">
+        <div class="card__label">Suggestions</div>
+        <ul class="suggestions" id="suggestionsList"></ul>
+      </div>
+
+      <div class="download-row">
+        <button class="btn-secondary" id="downloadParsedBtn" type="button">Download Parsed JSON</button>
+        <button class="btn-secondary" id="downloadReportBtn" type="button">Download Match Report</button>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- HISTORY DRAWER -->
+<aside class="drawer" id="historyDrawer">
+  <div class="drawer__header">
+    <span>Past Results</span>
+    <button id="closeHistoryBtn" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="drawer__list" id="historyList"></div>
+</aside>
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
