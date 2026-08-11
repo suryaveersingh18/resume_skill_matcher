@@ -19,7 +19,6 @@ python -m spacy download en_core_web_sm
 python app.py
 ```
 
-Then open **http://localhost:5000** in your browser.
 
 ## How it works
 
