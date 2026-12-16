@@ -1,15 +1,3 @@
-"""
-Resume Parser and Skill Matcher - Flask backend.
-
-Endpoints:
-    POST /upload            - upload a PDF/DOCX resume
-    POST /parse              - parse an uploaded resume into structured JSON
-    POST /match               - match a parsed resume against a JD
-    GET  /download/<filename> - download a generated JSON report
-    GET  /dashboard           - list past results (for the dashboard cards)
-    GET  /                    - serve the SPA frontend
-"""
-
 import os
 import traceback
 

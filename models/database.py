@@ -2,7 +2,7 @@
 SQLite persistence layer for the dashboard: stores one row per
 parsed + matched resume so the dashboard can list past results.
 """
-
+import os
 import sqlite3
 import json
 from datetime import datetime
@@ -11,6 +11,10 @@ from config import DATABASE_PATH
 
 
 def get_connection():
+    db_path = DATABASE_PATH or "/tmp/resumes.db"
+    parent_dir = os.path.dirname(db_path)
+    if parent_dir:
+        os.makedirs(parent_dir, exist_ok=True)
     conn = sqlite3.connect(DATABASE_PATH)
     conn.row_factory = sqlite3.Row
     return conn

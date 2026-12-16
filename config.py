@@ -8,9 +8,12 @@ import os
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
-UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
-REPORTS_FOLDER = os.path.join(BASE_DIR, "reports")
-DATABASE_PATH = os.path.join(BASE_DIR, "models", "database.db")
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+STORAGE_ROOT = "/tmp" if IS_VERCEL else BASE_DIR
+
+UPLOAD_FOLDER = os.path.join(STORAGE_ROOT, "uploads")
+REPORTS_FOLDER = os.path.join(STORAGE_ROOT, "reports")
+DATABASE_PATH = os.path.join(STORAGE_ROOT, "models", "database.db")
 
 ALLOWED_EXTENSIONS = {"pdf", "docx"}
 MAX_CONTENT_LENGTH = 10 * 1024 * 1024  # 10 MB max upload size

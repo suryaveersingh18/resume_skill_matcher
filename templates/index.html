@@ -3,22 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resume Parser & Skill Matcher</title>
+<title>Resume Matcher</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar__brand">
-    <span class="topbar__mark">RX</span>
+    <span class="topbar__mark">RM</span>
     <div>
       <h1 class="topbar__title">Resume Matcher</h1>
-      <p class="topbar__eyebrow">Screening console for recruiters</p>
+      <p class="topbar__eyebrow">AI-Powered Screening Console</p>
     </div>
   </div>
-  <button class="topbar__history-btn" id="toggleHistoryBtn" type="button">History</button>
+  <button class="topbar__history-btn" id="toggleHistoryBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    History
+  </button>
 </header>
 
 <main class="layout">
@@ -27,49 +30,65 @@
   <section class="panel panel--input">
 
     <div class="card">
-      <div class="card__label">01 · Resume</div>
+      <div class="card__heading">
+        <span class="step-badge">01</span>
+        <h2 class="card__title">Upload Resume</h2>
+      </div>
       <div class="dropzone" id="dropzone" tabindex="0">
-        <div class="dropzone__scanline"></div>
-        <svg class="dropzone__icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M14 4H30L38 12V44H10V4H14Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M30 4V12H38" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M17 26L23 20L29 26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M23 20V34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <svg class="dropzone__icon" viewBox="0 0 48 48" fill="none">
+          <path d="M16 32C11.5817 32 8 28.4183 8 24C8 19.9436 11.0221 16.5885 14.9264 16.0709C15.8398 11.4505 19.9269 8 24.8182 8C30.4004 8 34.9091 12.4772 34.9091 18C34.9091 18.3492 34.8912 18.6942 34.8562 19.0341C38.4184 19.6685 41 22.7715 41 26.5C41 30.6421 37.6421 34 33.5 34H16Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24 22V38M24 22L19 27M24 22L29 27" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <p class="dropzone__title">Drop resume here</p>
-        <p class="dropzone__hint">or click to browse &middot; PDF or DOCX</p>
+        <p class="dropzone__title">Drag &amp; drop your resume here</p>
+        <p class="dropzone__hint">or click to browse</p>
+        <p class="dropzone__hint dropzone__hint--sub">PDF or DOCX (Max 10MB)</p>
         <input type="file" id="fileInput" accept=".pdf,.docx" hidden>
       </div>
       <div class="upload-progress" id="uploadProgress" hidden>
         <div class="upload-progress__bar" id="uploadProgressBar"></div>
       </div>
       <div class="file-chip" id="fileChip" hidden>
+        <svg viewBox="0 0 24 24" fill="none" class="file-chip__icon"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13 3v5h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
         <span class="file-chip__name" id="fileChipName"></span>
+        <svg viewBox="0 0 24 24" fill="none" class="file-chip__check"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.15"/><path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <button class="file-chip__remove" id="fileChipRemove" type="button" aria-label="Remove file">&times;</button>
       </div>
     </div>
 
     <div class="card">
-      <div class="card__label">02 · Job Description</div>
-      <textarea id="jdTextarea" class="jd-textarea" placeholder="Paste the job description here...
+      <div class="card__heading">
+        <span class="step-badge">02</span>
+        <h2 class="card__title">Job Description</h2>
+      </div>
+      <p class="card__subtitle">Paste job description or key requirements</p>
+      <textarea id="jdTextarea" class="jd-textarea" placeholder="Common Tools:
 
-Example:
-Looking for Python Developer.
-Required Skills: Python, Django, REST API, SQL, Git, Docker, AWS"></textarea>
+Python
+SQL
+Excel
+Power BI
+Tableau
+PostgreSQL / MySQL"></textarea>
     </div>
 
     <button class="btn-primary" id="matchBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" class="btn-primary__icon"><path d="M12 3L13.8 9.2L20 11L13.8 12.8L12 19L10.2 12.8L4 11L10.2 9.2L12 3Z" fill="currentColor"/></svg>
       <span id="matchBtnLabel">Match Resume</span>
       <span class="spinner" id="matchSpinner" hidden></span>
     </button>
     <p class="error-text" id="errorText" hidden></p>
+
+    <p class="tip">
+      <svg viewBox="0 0 24 24" fill="none" class="tip__icon"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6v.5h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>Tip: The more accurate the job description, the better the match score.</span>
+    </p>
   </section>
 
   <!-- RESULTS COLUMN -->
   <section class="panel panel--results" id="resultsPanel">
 
     <div class="empty-state" id="emptyState">
-      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 64 64" fill="none">
         <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/>
         <path d="M22 34L29 41L43 25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
@@ -78,42 +97,54 @@ Required Skills: Python, Django, REST API, SQL, Git, Docker, AWS"></textarea>
 
     <div class="results" id="resultsContent" hidden>
 
-      <div class="score-hero">
-        <div class="score-ring" id="scoreRing">
-          <svg viewBox="0 0 160 160">
-            <circle class="score-ring__track" cx="80" cy="80" r="70"></circle>
-            <circle class="score-ring__fill" id="scoreRingFill" cx="80" cy="80" r="70"></circle>
-          </svg>
-          <div class="score-ring__label">
-            <span class="score-ring__value" id="overallScoreValue">0</span>
-            <span class="score-ring__percent">%</span>
+      <div class="card score-hero">
+        <div class="score-hero__left">
+          <p class="score-hero__label">Overall Match Score</p>
+          <div class="score-ring" id="scoreRing">
+            <svg viewBox="0 0 160 160">
+              <circle class="score-ring__track" cx="80" cy="80" r="70"></circle>
+              <circle class="score-ring__fill" id="scoreRingFill" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <div class="score-ring__label">
+              <span class="score-ring__value" id="overallScoreValue">0</span>
+              <span class="score-ring__percent">%</span>
+            </div>
           </div>
+          <span class="match-pill" id="matchPill">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.5 6.8L12 17l-6.2 3.5 1.5-6.8L2.2 9l6.9-.7L12 2Z" fill="currentColor"/></svg>
+            <span id="matchPillLabel">Good Match</span>
+          </span>
         </div>
-        <div class="score-hero__meta">
-          <p class="score-hero__title" id="candidateName">Candidate</p>
-          <p class="score-hero__subtitle">Overall Match</p>
+
+        <div class="score-hero__right">
+          <p class="score-hero__name" id="candidateName">Candidate</p>
           <div class="breakdown-bars" id="breakdownBars"></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card__label">Matched Skills</div>
-        <div class="badges badges--matched" id="matchedSkills"></div>
+        <div class="card__heading card__heading--split">
+          <div class="card__heading">
+            <span class="icon-chip icon-chip--indigo">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5m0-10l-5 5m11-5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h2 class="card__title">Matched Skills</h2>
+          </div>
+          <div class="legend">
+            <span class="legend__item legend__item--matched"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Matched</span>
+            <span class="legend__item legend__item--partial"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Partial Match</span>
+            <span class="legend__item legend__item--missing"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Not Found</span>
+          </div>
+        </div>
+        <div class="badges" id="skillBadges"></div>
       </div>
 
       <div class="card">
-        <div class="card__label">Missing Skills</div>
-        <div class="badges badges--missing" id="missingSkills"></div>
-      </div>
-
-      <div class="card">
-        <div class="card__label">Extra Skills</div>
-        <div class="badges badges--extra" id="extraSkills"></div>
-      </div>
-
-      <div class="card">
-        <div class="card__label">Suggestions</div>
-        <ul class="suggestions" id="suggestionsList"></ul>
+        <div class="card__heading">
+          <svg viewBox="0 0 24 24" fill="none" class="sparkle-icon"><path d="M12 3L13.8 9.2L20 11L13.8 12.8L12 19L10.2 12.8L4 11L10.2 9.2L12 3Z" fill="currentColor"/></svg>
+          <h2 class="card__title">Match Insights</h2>
+        </div>
+        <div class="insights" id="insightsList"></div>
       </div>
 
       <div class="download-row">
